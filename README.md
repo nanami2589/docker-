@@ -14,14 +14,12 @@
 - [项目简介](#项目简介)
 - [技术栈](#技术栈)
 - [项目架构](#项目架构)
-- [快速开始](#快速开始)
 - [详细部署步骤](#详细部署步骤)
 - [功能说明](#功能说明)
 - [测试说明](#测试说明)
 - [监控系统](#监控系统)
 - [CI/CD流水线](#cicd流水线)
 - [Kubernetes部署](#kubernetes部署)
-- [GitHub集成](#github集成)
 - [常见问题](#常见问题)
 - [项目文档](#项目文档)
 - [团队分工](#团队分工)
@@ -186,108 +184,17 @@
 
 ---
 
-## 快速开始
 
-### 前置要求
 
-- **Docker** 20.10+
-- **Docker Compose** 2.0+
-- **4GB+** 可用内存
-- **10GB+** 可用磁盘空间
 
-### ⚡ 一键启动（推荐）
 
-**Windows 用户**:
-```cmd
-start.bat
-```
 
-**Linux/Mac 用户**:
-```bash
-chmod +x start.sh
-./start.sh
-```
-
-### 启动脚本菜单
-
-运行 `start.bat` 后会显示交互式菜单：
-
-```
-================================================================
-              Docker E-commerce Management System
-================================================================
-
-Please select an option:
-
-1. Full Start (Test + Build + Start + Monitor)
-2. Quick Start (Skip Tests)
-3. Run Tests Only
-4. View Test Reports
-5. Start Monitoring System
-6. Verify All Functions
-7. View Service Status
-8. View Logs
-9. Stop All Services
-0. Exit
-```
-
-#### 功能说明
-
-| 选项 | 功能 | 说明 |
-|------|------|------|
-| 1 | 完整启动 | 运行测试→构建镜像→启动服务→启动监控 |
-| 2 | 快速启动 | 跳过测试，直接启动服务 |
-| 3 | 仅运行测试 | 运行6个单元测试，生成测试报告 |
-| 4 | 查看测试报告 | 打开测试报告目录或生成HTML报告 |
-| 5 | 启动监控系统 | 启动Prometheus + Grafana |
-| 6 | 验证所有功能 | 运行12项集成测试 |
-| 7 | 查看服务状态 | 显示所有容器状态 |
-| 8 | 查看日志 | 查看各服务日志 |
-| 9 | 停止所有服务 | 停止并清理所有容器 |
-| 0 | 退出 | 退出脚本 |
-
-### 完整启动流程
-
-选择 **选项1** 后，脚本会自动完成：
-
-1. ✅ 环境检查（Docker、Docker Compose）
-2. ✅ 运行单元测试（6个测试用例）
-3. ✅ 清理旧容器
-4. ✅ 构建Docker镜像
-5. ✅ 启动所有服务（MySQL、Backend、Frontend）
-6. ✅ 等待服务就绪（健康检查）
-7. ✅ 启动监控系统（可选）
-8. ✅ 显示访问地址
-
-### 🌐 访问应用
-
-启动成功后，访问以下地址：
-
-| 服务 | 地址 | 说明 |
-|------|------|------|
-| 前端页面 | http://localhost | 商品管理界面 |
-| 后端API | http://localhost:8080/api/products | RESTful API |
-| 健康检查 | http://localhost:8080/actuator/health | 服务健康状态 |
-| Prometheus | http://localhost:9090 | 监控数据采集 |
-| Grafana | http://localhost:3000 | 监控数据可视化 |
 
 ---
 
 ## 详细部署步骤
 
-### 方法一：使用启动脚本（推荐）
-
-这是最简单的方式，脚本会自动处理所有步骤。
-
-```bash
-# Windows
-start.bat
-
-# Linux/Mac
-chmod +x start.sh && ./start.sh
-```
-
-### 方法二：手动部署（完整步骤）
+以下为部署的完整步骤，按照顺序执行即可完成项目的部署。
 
 #### 步骤1：环境准备
 
@@ -734,18 +641,7 @@ mvn jacoco:report
 ### 集成测试
 
 ```bash
-# 方法1: 使用启动脚本（推荐）
-start.bat
-# 然后选择: 6. Verify All Functions
-# 会自动运行12项集成测试，包括：
-#   - 前端服务测试
-#   - 后端API测试
-#   - 数据库连接测试
-#   - 健康检查测试
-#   - 单元测试
-#   - 网络和数据卷检查
 
-# 方法2: 手动测试步骤
 # 1. 测试前端
 curl http://localhost
 
@@ -759,17 +655,6 @@ curl http://localhost:8080/actuator/health
 docker-compose exec mysql mysql -u root -proot123456 -e "SELECT 1"
 ```
 
-### 查看测试报告
-
-```bash
-# 使用启动脚本
-start.bat
-# 然后选择: 4. View Test Reports
-# 可以选择：
-#   1. 打开测试报告目录
-#   2. 生成HTML测试报告
-#   3. 查看测试覆盖率
-```
 
 ---
 
@@ -777,13 +662,8 @@ start.bat
 
 ### 启动监控
 
-#### 方法1: 使用启动脚本（推荐）
-```bash
-start.bat
-# 然后选择: 5. Start Monitoring System
-```
 
-#### 方法2: 手动启动
+
 ```bash
 docker-compose -f monitoring/docker-compose-monitoring.yml up -d
 ```
@@ -1320,200 +1200,7 @@ kubectl rollout history deployment/backend -n ecommerce
 
 ---
 
-## GitHub集成
 
-### 1. 创建GitHub仓库
-
-```bash
-# 在GitHub上创建新仓库
-# Repository name: docker-ecommerce-system
-# Description: 基于Docker容器化技术的电商数据管理系统
-# Public/Private: 选择Public
-# 不要初始化README（因为本地已有）
-```
-
-### 2. 初始化Git仓库
-
-```bash
-# 初始化Git（如果还没有）
-git init
-
-# 配置用户信息
-git config user.name "Your Name"
-git config user.email "your.email@example.com"
-
-# 查看当前状态
-git status
-```
-
-### 3. 添加.gitignore
-
-项目已包含`.gitignore`文件，确保以下内容被忽略：
-
-```gitignore
-# Maven
-target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-
-# IDE
-.idea/
-*.iml
-.vscode/
-*.swp
-*.swo
-
-# Docker
-*.log
-
-# OS
-.DS_Store
-Thumbs.db
-
-# 敏感信息
-*.env
-.env.local
-```
-
-### 4. 提交代码
-
-```bash
-# 添加所有文件
-git add .
-
-# 提交
-git commit -m "feat: initial commit - Docker电商数据管理系统"
-
-# 查看提交历史
-git log --oneline
-```
-
-### 5. 推送到GitHub
-
-```bash
-# 添加远程仓库
-git remote add origin https://github.com/your-username/docker-ecommerce-system.git
-
-# 推送到main分支
-git branch -M main
-git push -u origin main
-
-# 验证
-git remote -v
-```
-
-### 6. 分支管理策略
-
-```bash
-# 创建开发分支
-git checkout -b develop
-
-# 创建功能分支
-git checkout -b feature/new-feature
-
-# 完成功能后合并到develop
-git checkout develop
-git merge feature/new-feature
-
-# 发布到main
-git checkout main
-git merge develop
-git push origin main
-```
-
-### 7. GitHub Actions (CI/CD)
-
-创建 `.github/workflows/docker-build.yml`:
-
-```yaml
-name: Docker Build and Test
-
-on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main ]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Set up JDK 17
-        uses: actions/setup-java@v3
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-      
-      - name: Run tests
-        run: |
-          cd backend
-          mvn test
-      
-      - name: Upload test results
-        uses: actions/upload-artifact@v3
-        with:
-          name: test-results
-          path: backend/target/surefire-reports/
-
-  build:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
-      
-      - name: Login to Docker Hub
-        uses: docker/login-action@v2
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-      
-      - name: Build and push
-        run: |
-          docker-compose build
-          docker-compose push
-```
-
-### 8. 配置GitHub Secrets
-
-1. 进入仓库 Settings → Secrets and variables → Actions
-2. 添加以下Secrets:
-   - `DOCKER_USERNAME`: Docker Hub用户名
-   - `DOCKER_PASSWORD`: Docker Hub密码/Token
-
-### 9. 创建README徽章
-
-在README.md顶部添加：
-
-```markdown
-[![Build Status](https://github.com/your-username/docker-ecommerce-system/workflows/Docker%20Build%20and%20Test/badge.svg)](https://github.com/your-username/docker-ecommerce-system/actions)
-[![Docker](https://img.shields.io/badge/Docker-20.10%2B-blue)](https://www.docker.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-```
-
-### 10. 发布Release
-
-```bash
-# 创建标签
-git tag -a v1.0.0 -m "Release version 1.0.0"
-
-# 推送标签
-git push origin v1.0.0
-
-# 在GitHub上创建Release
-# 进入 Releases → Create a new release
-# 选择标签 v1.0.0
-# 填写Release notes
-# 上传构建产物（可选）
-# 点击 Publish release
-```
-
----
 
 ## 常见问题
 
@@ -1648,36 +1335,6 @@ kubectl apply -f k8s/
 
 ---
 
-## 项目文档
-
-| 文档 | 说明 |
-|------|------|
-| [README.md](README.md) | 项目说明（本文档） |
-| [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) | 项目总结报告 |
-| [PROJECT_CHECKLIST.md](PROJECT_CHECKLIST.md) | 项目完成度检查清单 |
-| [PROJECT_EVALUATION_REPORT.md](PROJECT_EVALUATION_REPORT.md) | 项目评估报告 |
-| [操作指南-如何查看测试和监控.md](操作指南-如何查看测试和监控.md) | 测试和监控操作指南 |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 系统架构文档 |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | 部署指南 |
-| [docs/DOCKERFILE_GUIDE.md](docs/DOCKERFILE_GUIDE.md) | Dockerfile编写指南 |
-| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | 故障排查文档 |
-| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | API接口文档 |
-| [docs/TEAM_CONTRIBUTION.md](docs/TEAM_CONTRIBUTION.md) | 团队分工明细 |
-| [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) | 演示视频脚本 |
-
----
-
-## 团队分工
-
-| 成员 | 职责 | 贡献度 |
-|------|------|--------|
-| 成员A | 前端开发、容器编排、文档编写 | 33% |
-| 成员B | 后端开发、数据库、DevOps | 33% |
-| 成员C | CI/CD、K8s部署、监控系统 | 34% |
-
-详细分工请查看: [docs/TEAM_CONTRIBUTION.md](docs/TEAM_CONTRIBUTION.md)
-
----
 
 ## 项目结构
 
@@ -1758,19 +1415,9 @@ docker-ecommerce-system/
 
 ---
 
-## 联系方式
 
-- **项目地址**: https://github.com/your-username/docker-ecommerce-system
-- **问题反馈**: https://github.com/your-username/docker-ecommerce-system/issues
-- **邮箱**: your.email@example.com
-
----
 
 ## 致谢
 
 感谢所有为本项目做出贡献的团队成员！
 
----
-
-**最后更新**: 2025-12-13  
-**版本**: v1.0.0
